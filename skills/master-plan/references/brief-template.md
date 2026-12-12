@@ -12,7 +12,7 @@ internals.
 <1–3 sentences: what to build/change and why it matters.>
 
 ## Ticket context
-- Ticket: [<KEY>](<url>) — <title>
+- Ticket: [<KEY>](<url>): <title>
 - Relevant excerpt (copied; you may not have ticket access):
   > <the parts of the description / acceptance criteria / comments that this
   > WP must satisfy, verbatim>
@@ -33,7 +33,7 @@ internals.
 ```<lang>
 <verbatim signatures / schemas / config keys>
 ```
-### You provide (others depend on this exact shape — do not change it)
+### You provide (others depend on this exact shape; do not change it)
 ```<lang>
 <verbatim>
 ```

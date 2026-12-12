@@ -63,7 +63,7 @@ with the Python standard library.
 - `source`: where the work came from. `type` is `jira`, `linear`, or `none`.
   For `jira`/`linear`, `key` (e.g. `ABC-123`) is required and `url`,
   `snapshot` (path relative to plan.json, usually `ticket.md`) are expected.
-  `via` records the retrieval channel (`mcp`, `fetch_ticket.py`, `cli`,
+  `via` records the retrieval channel (`connector`, `fetch_ticket.py`, `cli`,
   `pasted`).
 - `acceptance_criteria[].origin`: `ticket` (verbatim from the ticket),
   `user` (from chat), or `proposed` (derived; needs confirmation).

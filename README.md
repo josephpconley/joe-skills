@@ -1,6 +1,6 @@
 # joe-skills
 
-Agent Skills for planning work and explaining codebases. Each skill is a folder with a `SKILL.md` entry point, following the open [Agent Skills](https://agentskills.io) layout.
+Harness-agnostic Agent Skills for planning work and explaining codebases. Each skill is a folder with a `SKILL.md` entry point, following the open [Agent Skills](https://agentskills.io) layout. The skills describe capabilities (read files, search, run commands, call a connected ticket or document tool) and do not depend on a particular agent product.
 
 ## Skills
 
@@ -28,27 +28,26 @@ skills/
 
 ## Install
 
-Symlink the skills into the agent skill directories on this machine:
+Any harness that can load a `SKILL.md` folder can use these skills. Point the harness at `skills/<name>/`, or run the installer:
 
 ```bash
-./install.sh            # detected tools only
-./install.sh --all      # every known location
+./install.sh                 # portable location, plus skill dirs that already exist
+./install.sh --all           # also create the common host skill directories
 ./install.sh --repo ~/code/my-service
+./install.sh --dest ~/.claude/skills
 ./install.sh --uninstall
 ```
 
-User-level locations:
+Default user install writes to the portable Agent Skills location `~/.agents/skills/<skill>`. It also links into any skill directory that already exists on the machine, such as a host-specific `skills/` folder. `--all` creates the common host directories even if they are missing.
 
-| Tool | Location |
-|---|---|
-| Claude Code | `~/.claude/skills/<skill>` |
-| Cursor | `~/.cursor/skills/<skill>` |
-| OpenAI Codex CLI | `~/.codex/skills/<skill>` |
-| Gemini CLI | `~/.gemini/skills/<skill>` |
-| Antigravity | `~/.gemini/config/skills/<skill>` |
-| Generic Agent Skills | `~/.agents/skills/<skill>` |
+Project install (`--repo`) writes to `.agents/skills/<skill>` and to any host skill directory that already exists in that repo.
 
-Symlinks mean `git pull` in this repo updates every tool at once. Pass `--copy` to copy instead of linking.
+| Scope | Portable path | Common host paths |
+|---|---|---|
+| User | `~/.agents/skills/<skill>` | `~/.claude/skills`, `~/.cursor/skills`, `~/.gemini/skills`, `~/.gemini/config/skills`, `~/.codex/skills` |
+| Project | `.agents/skills/<skill>` | `.claude/skills`, `.cursor/skills`, `.gemini/skills` |
+
+Symlinks mean `git pull` in this repo updates every install at once. Pass `--copy` to copy instead of linking. Use `--dest DIR` for any other skill folder.
 
 If a skill is already installed from another path, `install.sh` leaves that existing install in place and prints `exists`.
 

@@ -11,11 +11,11 @@ Copy this structure. Keep it factual; cite real paths. Delete guidance text.
 - **Status:** draft | approved | in-progress | done
 
 ## 0. Source
-- **Ticket:** [<KEY>](<url>) — <title> (<jira|linear>, status: <status>)
-- **Parent / epic:** <KEY — title, or none>
-- **Snapshot:** `ticket.md` (fetched <timestamp> via <MCP tool | fetch_ticket.py | CLI | pasted>)
+- **Ticket:** [<KEY>](<url>): <title> (<jira|linear>, status: <status>)
+- **Parent / epic:** <KEY: title, or none>
+- **Snapshot:** `ticket.md` (fetched <timestamp> via <connected ticket tool | fetch_ticket.py | CLI | pasted>)
 - **Existing child issues (scope context):** <list or none>
-- **External blockers (linked issues):** <KEY — status, or none>
+- **External blockers (linked issues):** <KEY: status, or none>
 ### Ticket deltas
 | Ticket says | Plan does | Why (user instruction / finding) |
 |---|---|---|
@@ -36,7 +36,7 @@ Copy this structure. Keep it factual; cite real paths. Delete guidance text.
 ## 2. Recon
 ### Repo: <name>
 - Stack / build / test commands: `...`
-- Relevant areas: `path/` — <what it does>
+- Relevant areas: `path/`: <what it does>
 - Conventions to follow: ...
 ### Conflict hotspots
 | File / resource | Why hot | Resolution (owner WP / strategy) |
@@ -57,7 +57,7 @@ against these; do not paraphrase.>
 ## 4. Work packages
 | ID | Title | Repo | Wave | Depends on | Size (S/M/L) | Owns (summary) |
 |---|---|---|---|---|---|---|
-| WP-00 | Foundation: contracts & deps | api | 0 | — | S | `src/types/foo.ts`, `package.json` |
+| WP-00 | Foundation: contracts & deps | api | 0 | none | S | `src/types/foo.ts`, `package.json` |
 | WP-01 | ... | api | 1 | WP-00 | M | `src/foo/**` |
 | WP-99 | Integration | all | N | all | M | wiring files, lockfiles |
 
@@ -123,7 +123,7 @@ Validator result: `<paste summary of validate_plan.py output>`
    - **Wave gate:** If all focused wave tests pass, move on to the next wave
      (later waves branch from the updated integration branch). If any test
      fails, **raise the test failure** (report the wave, merged WPs, failing
-     command, and test output) and **stop the build immediately** — do not
+     command, and test output) and **stop the build immediately**. Do not
      dispatch the next wave.
 2. Collect each WP's final report (changed files, wiring requests, deviations,
    follow-ups) and feed wiring requests to the integration WP.
@@ -133,6 +133,6 @@ Validator result: `<paste summary of validate_plan.py output>`
 4. Once the final wave's verification gate passes, optionally post a single
    final completion update on the source Jira/Linear ticket if requested.
 
-Any orchestrator works: Claude Code subagents / Task tool, Cursor
-subagents / background agents, Codex, Gemini or Antigravity subagents, or
-humans running separate sessions.
+Any orchestrator works: independent agents launched by the current harness,
+a script, or humans running separate sessions. Give each agent only its own
+brief and workspace.

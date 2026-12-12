@@ -21,10 +21,10 @@ source and set `source.type` to `"none"` in plan.json.
 
 ## 2. Retrieve it (first option that works)
 
-1. **Integrated tool / MCP server.** If you have a Jira/Atlassian or Linear
-   tool (e.g. an Atlassian or Linear MCP server, or a built-in connector), use
-   it to read the issue, its comments, child issues/sub-tasks, and linked
-   issues.
+1. **Connected ticket tool.** If the current harness can already read Jira or
+   Linear (a built-in connector, plugin, or other ticket integration), use
+   that to read the issue, its comments, child issues/sub-tasks, and linked
+   issues. Do not assume a particular connector name.
 2. **Helper script** (needs a shell, network, and credentials in env vars):
    ```bash
    python3 <skill-dir>/scripts/fetch_ticket.py <url-or-key> [--source jira|linear] \
@@ -80,7 +80,7 @@ user's confirmation.
   **Ticket deltas** (where the plan intentionally differs from the ticket).
 - `plan.json` → `source` object; each AC keeps its ticket wording.
 - Briefs → a **Ticket context** section with the key/URL *and* the relevant
-  excerpt copied in (subagents may not have ticket access).
+  excerpt copied in (the executing agent may not have ticket access).
 - Branch names → include the key (`ABC-123/wp-01-short-name`) so Jira/Linear
   auto-link branches and PRs; PR titles should start with the key.
 

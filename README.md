@@ -1,6 +1,6 @@
 # joe-skills
 
-Harness-agnostic Agent Skills for planning work and explaining codebases. Each skill is a folder with a `SKILL.md` entry point, following the open [Agent Skills](https://agentskills.io) layout. The skills describe capabilities (read files, search, run commands, call a connected ticket or document tool) and do not depend on a particular agent product.
+Harness-agnostic Agent Skills for planning work, finding what needs you next, and explaining codebases. Each skill is a folder with a `SKILL.md` entry point, following the open [Agent Skills](https://agentskills.io) layout. The skills describe capabilities (read files, search, run commands, call a connected ticket or document tool) and do not depend on a particular agent product.
 
 ## Skills
 
@@ -9,6 +9,7 @@ Harness-agnostic Agent Skills for planning work and explaining codebases. Each s
 | [`master-plan`](skills/master-plan/SKILL.md) | Turns a Jira or Linear ticket (or a chat request) into conflict-free work packages with per-wave test gates for parallel agents. |
 | [`explain-codebase`](skills/explain-codebase/SKILL.md) | Writes a self-contained HTML guide for one or more repositories: background, architecture, walkthrough, and an interactive quiz. |
 | [`explain-codebase-gdoc`](skills/explain-codebase-gdoc/SKILL.md) | Same kind of codebase guide, published as a Google Doc with a separate quiz answer key. |
+| [`top`](skills/top/SKILL.md) | Ranks your top action items for the current project from GitHub (reviews, mentions, your PRs) and its tracker (Jira, Linear, or GitHub Issues). Read-only. |
 
 ## Layout
 
@@ -20,11 +21,16 @@ skills/
 │   └── scripts/
 ├── explain-codebase/
 │   └── SKILL.md
-└── explain-codebase-gdoc/
-    └── SKILL.md
+├── explain-codebase-gdoc/
+│   └── SKILL.md
+└── top/
+    ├── SKILL.md
+    └── scripts/
 ```
 
 `master-plan` scripts use the Python standard library only. Ticket credentials stay in environment variables (`JIRA_API_TOKEN`, `JIRA_PAT`, `LINEAR_API_KEY`); never commit them.
+
+`top` needs `jq` and a logged-in GitHub CLI (`gh`). It reaches Jira or Linear through whatever connector the agent has.
 
 ## Install
 
@@ -60,3 +66,5 @@ Ask in natural language, or name the skill:
 > Explain this codebase as an HTML guide.
 
 > Write a Google Doc walkthrough of these repositories.
+
+> What are my top action items?
